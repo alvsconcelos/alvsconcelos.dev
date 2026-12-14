@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PostCard from './PostCard.astro';
 import { site, type Copy, type Locale } from '../content/copy';
-import { blogIndexPath, formatDate, getPosts, postPath } from '../lib/blog';
+import { blogIndexPath, getPosts, postPath } from '../lib/blog';
 
 interface Props {
   locale: Locale;
@@ -63,39 +64,10 @@ const blogJsonLd = {
 
       {
         posts.length > 0 ? (
-          <ul class="post-list">
+          <ul class="post-cards">
             {posts.map((post) => (
               <li>
-                <article class="post-card">
-                  {post.data.heroImage && (
-                    <a class="post-card-image" href={postPath(post)} tabindex="-1" aria-hidden="true">
-                      <img
-                        src={post.data.heroImage}
-                        alt=""
-                        width="1280"
-                        height="720"
-                        loading="lazy"
-                      />
-                    </a>
-                  )}
-                  <div class="post-card-copy">
-                    <p class="post-meta">
-                      <time datetime={post.data.pubDate.toISOString()}>
-                        {formatDate(post.data.pubDate, locale)}
-                      </time>
-                      {post.data.tags.length > 0 && (
-                        <span> · {post.data.tags.slice(0, 3).join(' · ')}</span>
-                      )}
-                    </p>
-                    <h2>
-                      <a href={postPath(post)}>{post.data.title}</a>
-                    </h2>
-                    <p>{post.data.description}</p>
-                    <p>
-                      <a href={postPath(post)}>{copy.blog.readLabel} →</a>
-                    </p>
-                  </div>
-                </article>
+                <PostCard post={post} locale={locale} copy={copy} />
               </li>
             ))}
           </ul>
@@ -103,25 +75,10 @@ const blogJsonLd = {
           <>
             <p>{copy.blog.empty}</p>
             {otherPosts.length > 0 && (
-              <ul class="post-list">
+              <ul class="post-cards">
                 {otherPosts.map((post) => (
                   <li>
-                    <article class="post-card">
-                      <div class="post-card-copy">
-                        <p class="post-meta">
-                          <time datetime={post.data.pubDate.toISOString()}>
-                            {formatDate(post.data.pubDate, 'pt')}
-                          </time>
-                          <span> · Português</span>
-                        </p>
-                        <h2>
-                          <a href={postPath(post)} lang="pt-BR">
-                            {post.data.title}
-                          </a>
-                        </h2>
-                        <p lang="pt-BR">{post.data.description}</p>
-                      </div>
-                    </article>
+                    <PostCard post={post} locale="pt" copy={copy} lang="pt-BR" />
                   </li>
                 ))}
               </ul>
