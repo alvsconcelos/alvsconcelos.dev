@@ -113,7 +113,8 @@ Required: `title`, `description` (max 200), `pubDate`, `lang`. Dates are coerced
    - Home (`HomePage.astro`) lists the two newest non-draft posts (`getPosts`, then `slice(0, 2)`), newest `pubDate` first. One post: the card has no inner button, and **Read** sits in the `.cta-pair` next to **Browse**. Two posts: each card gets its own Read button (`showAction`), and the pair is only **Browse**.
    - Blog index (`BlogIndex.astro` via `PostCard`) lists every non-draft post for that locale.
    - RSS: `/blog/rss.xml` and `/pt/blog/rss.xml`.
-6. Preview with `npm run dev` and open the new path (`/blog/<slug>/` or `/pt/blog/<slug>/`), the matching index, and the home page in that language.
+6. Sitemap and indexing, every article, no exceptions: the sitemap is generated at build time by `@astrojs/sitemap` (`astro.config.mjs`), so a non-draft post is included automatically — never hand-edit a sitemap file. After `npm run build`, verify the new URL is in `dist/sitemap-0.xml` before pushing. After deploy, confirm `https://alvsconcelos.dev/sitemap-index.xml` serves the updated index, submit the new article URL(s) to IndexNow (key file in `public/`, POST to `https://api.indexnow.org/indexnow`), and request indexing in Google Search Console and Bing Webmaster Tools when access is available. Do not delete the Google verification file or the IndexNow key file in `public/`.
+7. Preview with `npm run dev` and open the new path (`/blog/<slug>/` or `/pt/blog/<slug>/`), the matching index, and the home page in that language.
 
 Body markdown is rendered by Astro (headings, lists, tables, fenced code, images, blockquotes). Article text is justified on wide screens and left-aligned under `640px`. Lists stay left-aligned. An image paragraph followed by a paragraph that is only italics is the caption style. Code blocks are forced to `--ink`, not the Shiki theme background.
 
@@ -124,6 +125,7 @@ Body markdown is rendered by Astro (headings, lists, tables, fenced code, images
 - The document does not scroll sideways (`scrollWidth` equals `clientWidth`).
 - Buttons in a pair share one height and one width, and share a left edge with the section. Cards in one row share a height, and their actions sit on the same line.
 - Both languages still have a string if you changed UI copy.
+- New article URLs are present in `dist/sitemap-0.xml`, and IndexNow plus Search Console/Bing indexing were submitted after deploy.
 - You did not add a new container width, a new button class, or an inline width.
 
 ## Deploy
