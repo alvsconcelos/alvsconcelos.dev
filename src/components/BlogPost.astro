@@ -131,7 +131,9 @@ if (post.data.faq.length > 0) {
         <h1>{post.data.title}</h1>
         <p class="article-meta">
           {locale === 'pt' ? 'Por' : 'By'}
-          <a href={copy.localePath}>{site.name}</a> ·
+          {' '}
+          <a href={copy.localePath}>{site.name}</a>
+          {' · '}
           <time datetime={published}>{formatDate(post.data.pubDate, locale)}</time>
         </p>
       </header>

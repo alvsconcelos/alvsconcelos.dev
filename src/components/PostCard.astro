@@ -1,0 +1,56 @@
+---
+import type { Copy, Locale } from '../content/copy';
+import { formatDate, postPath, type BlogPost } from '../lib/blog';
+
+interface Props {
+  post: BlogPost;
+  locale: Locale;
+  copy: Copy;
+  heading?: 'h2' | 'h3';
+  showAction?: boolean;
+  lang?: string;
+}
+
+const { post, locale, copy, heading = 'h2', showAction = true, lang } = Astro.props;
+const TitleTag = heading;
+const href = postPath(post);
+---
+
+<article class="post-card" lang={lang}>
+  {
+    post.data.heroImage && (
+      <a class="post-card-media" href={href} tabindex="-1" aria-hidden="true">
+        <img
+          src={post.data.heroImage}
+          alt=""
+          width="1280"
+          height="720"
+          loading="lazy"
+        />
+      </a>
+    )
+  }
+  <div class="post-card-body">
+    <p class="post-meta">
+      <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, locale)}</time>
+      {
+        post.data.tags.length > 0 && (
+          <span> · {post.data.tags.slice(0, 3).join(' · ')}</span>
+        )
+      }
+    </p>
+    <TitleTag class="post-card-title">
+      <a href={href}>{post.data.title}</a>
+    </TitleTag>
+    <p class="post-card-excerpt">{post.data.description}</p>
+    {
+      showAction && (
+        <p class="post-card-actions">
+          <a class="btn btn-secondary" href={href}>
+            {copy.blog.readLabel}
+          </a>
+        </p>
+      )
+    }
+  </div>
+</article>
