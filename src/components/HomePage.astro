@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PostCard from './PostCard.astro';
 import { site, type Copy, type Locale } from '../content/copy';
-import { blogIndexPath, formatDate, getPosts, postPath } from '../lib/blog';
+import { blogIndexPath, getPosts, postPath } from '../lib/blog';
 
 interface Props {
   locale: Locale;
@@ -107,36 +108,48 @@ const recentPosts = (await getPosts(locale)).slice(0, 2);
 
       <section class="section" id="blog" aria-labelledby="blog-heading">
         <h2 class="section-label" id="blog-heading">{copy.blog.heading}</h2>
-        {recentPosts.length > 0 && (
-          <ul class="home-posts">
-            {recentPosts.map((post) => (
-              <li>
-                <a class="home-post" href={postPath(post)}>
-                  <span class="home-post-title">{post.data.title}</span>
-                  <span class="home-post-meta">{formatDate(post.data.pubDate, locale)}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-        <p class="ctas home-blog-cta">
+        {
+          recentPosts.length > 0 && (
+            <ul class="post-cards">
+              {recentPosts.map((post) => (
+                <li>
+                  <PostCard
+                    post={post}
+                    locale={locale}
+                    copy={copy}
+                    heading="h3"
+                    showAction={recentPosts.length > 1}
+                  />
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        <div class="cta-pair">
+          {
+            recentPosts.length === 1 && (
+              <a class="btn btn-secondary" href={postPath(recentPosts[0])}>
+                {copy.blog.readLabel}
+              </a>
+            )
+          }
           <a class="btn btn-secondary" href={blogIndexPath(locale)}>
             {copy.blog.browseLabel}
           </a>
-        </p>
+        </div>
       </section>
 
       <section class="section close" id="contact" aria-labelledby="contact-heading">
         <h2 class="section-label" id="contact-heading">{copy.contact.heading}</h2>
         <p class="contact-text">{copy.contact.text}</p>
-        <p class="ctas contact-ctas">
+        <div class="cta-pair contact-ctas">
           <a class="btn btn-primary" href={`mailto:${site.email}`}>
             {copy.hero.contactCta}
           </a>
           <a class="btn btn-secondary" href={site.linkedin} rel="noopener noreferrer">
             LinkedIn
           </a>
-        </p>
+        </div>
         <ul class="contact-list">
           <li>
             <span>{copy.contact.emailLabel}</span>
