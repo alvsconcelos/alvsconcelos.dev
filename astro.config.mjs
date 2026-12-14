@@ -18,6 +18,14 @@ export default defineConfig({
       },
       filter: (page) => !page.includes('/en'),
       serialize(item) {
+        if (item.url.includes('/pt/blog/byintek-u4-debloat/')) {
+          item.lastmod = '2026-12-13T00:00:00.000Z';
+          item.changefreq = 'monthly';
+          item.priority = 0.8;
+        } else if (item.url.endsWith('/blog/')) {
+          item.changefreq = 'weekly';
+          item.priority = 0.7;
+        }
         const resumeEn = 'https://alvsconcelos.dev/resume/';
         const resumePt = 'https://alvsconcelos.dev/pt/curriculo/';
         if (item.url === resumeEn || item.url === resumePt) {
