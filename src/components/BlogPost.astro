@@ -1,0 +1,188 @@
+---
+import { render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { site, type Copy, type Locale } from '../content/copy';
+import {
+  blogIndexPath,
+  formatDate,
+  getPosts,
+  postPath,
+  type BlogPost,
+} from '../lib/blog';
+
+interface Props {
+  locale: Locale;
+  copy: Copy;
+  post: BlogPost;
+}
+
+const { locale, copy, post } = Astro.props;
+const { Content } = await render(post);
+const canonicalPath = postPath(post);
+const published = post.data.pubDate.toISOString();
+const modified = (post.data.updatedDate ?? post.data.pubDate).toISOString();
+const related = (await getPosts(locale)).filter((item) => item.id !== post.id);
+const counterpart = post.data.translationKey
+  ? (await getPosts(locale === 'pt' ? 'en' : 'pt')).find(
+      (item) => item.data.translationKey === post.data.translationKey,
+    )
+  : undefined;
+const langEnHref =
+  locale === 'en' ? canonicalPath : counterpart ? postPath(counterpart) : '/blog/';
+const langPtHref =
+  locale === 'pt' ? canonicalPath : counterpart ? postPath(counterpart) : '/pt/blog/';
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.description,
+    inLanguage: locale === 'pt' ? 'pt-BR' : 'en',
+    datePublished: published,
+    dateModified: modified,
+    author: {
+      '@type': 'Person',
+      name: site.name,
+      url: site.url + copy.localePath,
+    },
+    publisher: {
+      '@type': 'Person',
+      name: site.name,
+      url: site.url + '/',
+    },
+    mainEntityOfPage: site.url + canonicalPath,
+    image: post.data.heroImage ? site.url + post.data.heroImage : undefined,
+    keywords: post.data.tags.join(', '),
+    articleSection: copy.blog.heading,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: site.name,
+        item: site.url + copy.localePath,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: copy.blog.heading,
+        item: site.url + blogIndexPath(locale),
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: post.data.title,
+        item: site.url + canonicalPath,
+      },
+    ],
+  },
+];
+
+if (post.data.faq.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: locale === 'pt' ? 'pt-BR' : 'en',
+    mainEntity: post.data.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  });
+}
+---
+
+<Layout
+  locale={locale}
+  copy={copy}
+  title={post.data.title}
+  description={post.data.description}
+  canonicalPath={canonicalPath}
+  langEnHref={langEnHref}
+  langPtHref={langPtHref}
+  alternateLocales={Boolean(counterpart)}
+  current="blog"
+  ogType="article"
+  ogImagePath={post.data.heroImage}
+  ogImageWidth={1280}
+  ogImageHeight={720}
+  ogImageAlt={post.data.heroAlt}
+  articlePublishedTime={published}
+  articleModifiedTime={modified}
+  articleTags={post.data.tags}
+  extraJsonLd={jsonLd}
+>
+  <main id="content" class="wrap">
+    <article class="article-page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={copy.localePath}>{site.name}</a>
+        <span aria-hidden="true"> / </span>
+        <a href={blogIndexPath(locale)}>{copy.blog.heading}</a>
+      </nav>
+      <header class="article-header">
+        <p class="resume-kicker">
+          {copy.blog.heading}
+          {post.data.tags.length > 0 && ` · ${post.data.tags.slice(0, 3).join(' · ')}`}
+        </p>
+        <h1>{post.data.title}</h1>
+        <p class="article-meta">
+          {locale === 'pt' ? 'Por' : 'By'}
+          <a href={copy.localePath}>{site.name}</a> ·
+          <time datetime={published}>{formatDate(post.data.pubDate, locale)}</time>
+        </p>
+      </header>
+
+      <div class="article-body">
+        <Content />
+
+        {
+          post.data.faq.length > 0 && (
+            <>
+              <h2>
+                {locale === 'pt'
+                  ? 'Perguntas frequentes'
+                  : 'Frequently asked questions'}
+              </h2>
+              <div class="article-faq">
+                {post.data.faq.map((item) => (
+                  <details>
+                    <summary>{item.question}</summary>
+                    <p>{item.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </>
+          )
+        }
+      </div>
+
+      <footer class="article-footer">
+        <p>
+          <a href={blogIndexPath(locale)}>
+            ← {locale === 'pt' ? 'Todos os artigos' : 'All articles'}
+          </a>
+          <span aria-hidden="true"> · </span>
+          <a href={`${blogIndexPath(locale)}rss.xml`}>RSS</a>
+        </p>
+        {
+          related.length > 0 && (
+            <>
+              <h2>{locale === 'pt' ? 'Leia também' : 'Read next'}</h2>
+              <ul>
+                {related.slice(0, 3).map((item) => (
+                  <li>
+                    <a href={postPath(item)}>{item.data.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+      </footer>
+    </article>
+  </main>
+</Layout>

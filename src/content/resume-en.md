@@ -38,7 +38,7 @@ Engineering Manager with 12+ years building for the web, working fully remote fo
 
 ### Tech Lead (Ecommerce)
 
-*DASA / Genera · São Paulo, Brazil · March 2022 - September 2024*
+*Genera · São Paulo, Brazil · March 2022 - September 2024*
 
 - Led engineering for an internationalized WordPress/WooCommerce e-commerce platform serving 4 Latin American countries.
 - Architected and shipped a new, containerized version of the platform (Docker on AWS ECS, Redis): +30% sales and zero downtime on Black Friday.
@@ -47,7 +47,7 @@ Engineering Manager with 12+ years building for the web, working fully remote fo
 
 ### Full stack software engineer (Ecommerce)
 
-*Genera / Dasa · São Paulo, Brazil · September 2020 - March 2022*
+*Genera · São Paulo, Brazil · September 2020 - March 2022*
 
 - Built a promotions engine (virtual coupons, progressive discounts) and event-driven microservice integrations (REST + SQS).
 - Rebuilt the institutional website as a fully editable platform with React-based Gutenberg blocks: 18% lower bounce rate and 30% more mobile conversions.

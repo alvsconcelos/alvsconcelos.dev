@@ -8,6 +8,10 @@
 - [Currículo (português)](https://alvsconcelos.dev/pt/curriculo/): Currículo em HTML
 - [Resume (English, PDF)](https://alvsconcelos.dev/Alvaro-Vasconcelos-Resume-EN.pdf)
 - [Currículo (português, PDF)](https://alvsconcelos.dev/Alvaro-Vasconcelos-Curriculo-PT.pdf)
+- [Blog (português)](https://alvsconcelos.dev/pt/blog/): Hobbies e coisas construídas com IA, separados do trabalho profissional
+- [Blog (English)](https://alvsconcelos.dev/blog/): Hobbies and things built with AI, separate from professional work
+- [BYINTEK U4 1080p: como remover anúncios, fazer debloat e trocar o launcher](https://alvsconcelos.dev/pt/blog/byintek-u4-debloat/): Guia testado de debloat do projetor BYINTEK U4
+- [BYINTEK U4 1080p: how to remove ads, debloat the projector and replace the launcher](https://alvsconcelos.dev/blog/byintek-u4-debloat-en/): Tested debloat guide for the BYINTEK U4 projector
 - [Full text](https://alvsconcelos.dev/llms-full.txt): Complete site content in English and Portuguese, including selected-work case details
 - [LinkedIn](https://www.linkedin.com/in/alvsconcelos/)
 - [GitHub](https://github.com/alvsconcelos)
@@ -20,4 +24,6 @@
 - Location: Brazil, working with US teams, fluent in English
 - 12+ years building for the web
 - Open source: maintainer of two WooCommerce plugins on WordPress.org (shipping-by-CEP plugin peaked at 2,000+ active installs and has nearly 20,000 downloads; add-multiple-products-to-cart plugin has 200+ active installs and a 5-star rating)
+- Stack: WordPress, PHP, React, JavaScript, TypeScript, Node.js
+- Blog: BYINTEK U4 projector debloat guide (github.com/alvsconcelos/byintek-u4-debloat)
 - Contact: contact@alvsconcelos.dev

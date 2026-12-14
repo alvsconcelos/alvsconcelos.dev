@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { site, type Copy, type Locale } from '../content/copy';
+import { blogIndexPath, formatDate, getPosts, postPath } from '../lib/blog';
 
 interface Props {
   locale: Locale;
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { locale, copy } = Astro.props;
+const recentPosts = (await getPosts(locale)).slice(0, 2);
 ---
 
 <Layout locale={locale} copy={copy}>
@@ -20,6 +22,7 @@ const { locale, copy } = Astro.props;
           alt={copy.hero.photoAlt}
           width="88"
           height="88"
+          fetchpriority="high"
         />
         <div class="hero-copy">
           <h1 id="hero-name">{site.name}</h1>
@@ -84,6 +87,8 @@ const { locale, copy } = Astro.props;
         </div>
       </section>
 
+
+
       <section class="section" id="now" aria-labelledby="now-heading">
         <h2 class="section-label" id="now-heading">{copy.now.heading}</h2>
         <p>{copy.now.text}</p>
@@ -100,8 +105,38 @@ const { locale, copy } = Astro.props;
         </p>
       </section>
 
+      <section class="section" id="blog" aria-labelledby="blog-heading">
+        <h2 class="section-label" id="blog-heading">{copy.blog.heading}</h2>
+        {recentPosts.length > 0 && (
+          <ul class="home-posts">
+            {recentPosts.map((post) => (
+              <li>
+                <a class="home-post" href={postPath(post)}>
+                  <span class="home-post-title">{post.data.title}</span>
+                  <span class="home-post-meta">{formatDate(post.data.pubDate, locale)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p class="ctas home-blog-cta">
+          <a class="btn btn-secondary" href={blogIndexPath(locale)}>
+            {copy.blog.browseLabel}
+          </a>
+        </p>
+      </section>
+
       <section class="section close" id="contact" aria-labelledby="contact-heading">
         <h2 class="section-label" id="contact-heading">{copy.contact.heading}</h2>
+        <p class="contact-text">{copy.contact.text}</p>
+        <p class="ctas contact-ctas">
+          <a class="btn btn-primary" href={`mailto:${site.email}`}>
+            {copy.hero.contactCta}
+          </a>
+          <a class="btn btn-secondary" href={site.linkedin} rel="noopener noreferrer">
+            LinkedIn
+          </a>
+        </p>
         <ul class="contact-list">
           <li>
             <span>{copy.contact.emailLabel}</span>

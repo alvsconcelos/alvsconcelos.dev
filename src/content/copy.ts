@@ -33,7 +33,7 @@ export type Copy = {
   title: string;
   description: string;
   skip: string;
-  nav: { work: string; now: string; resume: string; contact: string };
+  nav: { work: string; now: string; blog: string; resume: string; contact: string };
   hero: {
     role: string;
     intro: string;
@@ -44,6 +44,7 @@ export type Copy = {
   focus: { heading: string; items: Focus[] };
   work: { heading: string; cases: CaseBlock[] };
   now: { heading: string; text: string };
+  blog: { heading: string; intro: string; readLabel: string; browseLabel: string; empty: string };
   resume: {
     heading: string;
     pageLabel: string;
@@ -54,6 +55,7 @@ export type Copy = {
   };
   contact: {
     heading: string;
+    text: string;
     emailLabel: string;
     linkedinLabel: string;
     githubLabel: string;
@@ -69,20 +71,21 @@ export const copy: Record<Locale, Copy> = {
     ogLocaleAlternate: 'pt_BR',
     localePath: '/',
     alternatePath: '/pt/',
-    title: 'Alvaro Vasconcelos — Engineering Manager at Housecall Pro',
+    title: 'Alvaro Vasconcelos — Engineering Manager | WordPress, PHP, React & TypeScript',
     description:
-      'Engineering Manager at Housecall Pro. I lead a remote team from Brazil, building web platforms and AI‑native ways of working with US teams.',
+      'Engineering Manager at Housecall Pro (US market), based in Brazil. 12+ years building web platforms with WordPress, PHP, React and TypeScript, leading remote teams and AI-native engineering.',
     skip: 'Skip to content',
     nav: {
       work: 'Work',
       now: 'Now',
+      blog: 'Blog',
       resume: 'Resume',
       contact: 'Contact',
     },
     hero: {
       role: 'Engineering Manager at Housecall Pro',
       intro:
-        'From Brazil, I lead a remote engineering team for a US company. I stay close to the code, and I care most about the platforms and ways of working that other people depend on.',
+        'Engineering Manager at Housecall Pro, leading a remote team from Brazil for the US market. 12+ years building for the web with WordPress, PHP, React and TypeScript. I stay close to the code, and I care most about the platforms and ways of working that other people depend on.',
       contactCta: 'Get in touch',
       resumeCta: 'Resume',
       photoAlt: 'Portrait of Alvaro Vasconcelos',
@@ -175,6 +178,14 @@ export const copy: Record<Locale, Copy> = {
       heading: 'Now',
       text: 'On the web platform behind housecallpro.com, I am focused on making the way we work something AI agents can build and review safely, and on production resilience.',
     },
+    blog: {
+      heading: 'Blog',
+      intro:
+        'Project guides and notes, written up when they turn into something worth sharing.',
+      readLabel: 'Read article',
+      browseLabel: 'Browse the Blog',
+      empty: 'No articles here yet.',
+    },
     resume: {
       heading: 'Resume',
       pageLabel: 'View resume',
@@ -185,6 +196,7 @@ export const copy: Record<Locale, Copy> = {
     },
     contact: {
       heading: 'Contact',
+      text: 'Leading remote engineering teams, building web platforms, or working with WordPress at scale? I am always glad to talk with people building serious things on the web.',
       emailLabel: 'Email',
       linkedinLabel: 'LinkedIn',
       githubLabel: 'GitHub',
@@ -202,20 +214,21 @@ export const copy: Record<Locale, Copy> = {
     ogLocaleAlternate: 'en_US',
     localePath: '/pt/',
     alternatePath: '/',
-    title: 'Alvaro Vasconcelos — Engineering Manager na Housecall Pro',
+    title: 'Alvaro Vasconcelos — Engineering Manager | WordPress, PHP, React e TypeScript',
     description:
-      'Engineering Manager na Housecall Pro. Lidero um time remoto a partir do Brasil, construindo plataformas web e formas de trabalhar com IA junto a times dos EUA.',
+      'Engineering Manager na Housecall Pro (mercado dos EUA), baseado no Brasil. Mais de 12 anos construindo plataformas web com WordPress, PHP, React e TypeScript, liderando times remotos e engenharia com IA.',
     skip: 'Ir para o conteúdo',
     nav: {
       work: 'Trabalho',
       now: 'Agora',
+      blog: 'Blog',
       resume: 'Currículo',
       contact: 'Contato',
     },
     hero: {
       role: 'Engineering Manager na Housecall Pro',
       intro:
-        'Do Brasil, lidero um time de engenharia remoto para uma empresa dos EUA. Continuo perto do código, e o que mais me importa são as plataformas e as formas de trabalhar das quais as outras pessoas dependem.',
+        'Engineering Manager na Housecall Pro, liderando um time remoto do Brasil para o mercado dos EUA. Mais de 12 anos construindo para a web com WordPress, PHP, React e TypeScript. Continuo perto do código, e o que mais me importa são as plataformas e as formas de trabalhar das quais as outras pessoas dependem.',
       contactCta: 'Entre em contato',
       resumeCta: 'Currículo',
       photoAlt: 'Retrato de Alvaro Vasconcelos',
@@ -308,6 +321,14 @@ export const copy: Record<Locale, Copy> = {
       heading: 'Agora',
       text: 'Na plataforma web por trás do housecallpro.com, meu foco é tornar a forma como trabalhamos algo que agentes de IA consigam construir e revisar com segurança, e a resiliência de produção.',
     },
+    blog: {
+      heading: 'Blog',
+      intro:
+        'Guias e notas de projetos, escritos quando viram algo que vale compartilhar.',
+      readLabel: 'Ler artigo',
+      browseLabel: 'Ver o blog',
+      empty: 'Ainda não há artigos por aqui.',
+    },
     resume: {
       heading: 'Currículo',
       pageLabel: 'Ver currículo',
@@ -318,6 +339,7 @@ export const copy: Record<Locale, Copy> = {
     },
     contact: {
       heading: 'Contato',
+      text: 'Liderança de times remotos de engenharia, plataformas web ou WordPress em escala? Sempre vale uma conversa com quem constrói coisas sérias na web.',
       emailLabel: 'E-mail',
       linkedinLabel: 'LinkedIn',
       githubLabel: 'GitHub',

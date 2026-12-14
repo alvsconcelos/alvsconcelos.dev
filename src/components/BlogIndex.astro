@@ -1,0 +1,134 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, type Copy, type Locale } from '../content/copy';
+import { blogIndexPath, formatDate, getPosts, postPath } from '../lib/blog';
+
+interface Props {
+  locale: Locale;
+  copy: Copy;
+}
+
+const { locale, copy } = Astro.props;
+const posts = await getPosts(locale);
+const otherPosts = locale === 'en' ? await getPosts('pt') : [];
+const title =
+  locale === 'pt'
+    ? 'Blog — Alvaro Vasconcelos | Hobbies e coisas construídas com IA'
+    : 'Blog — Alvaro Vasconcelos | Hobbies and things built with AI';
+const description =
+  locale === 'pt'
+    ? 'Blog de Alvaro Vasconcelos: guias e notas de projetos, como o debloat do projetor BYINTEK U4.'
+    : 'Blog of Alvaro Vasconcelos: project guides and notes, like the BYINTEK U4 projector debloat guide.';
+const canonicalPath = blogIndexPath(locale);
+const blogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: copy.blog.heading,
+  description,
+  url: site.url + canonicalPath,
+  inLanguage: locale === 'pt' ? 'pt-BR' : 'en',
+  author: { '@type': 'Person', name: site.name, url: site.url + copy.localePath },
+  blogPost: posts.map((post) => ({
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.description,
+    url: site.url + postPath(post),
+    datePublished: post.data.pubDate.toISOString(),
+    inLanguage: locale === 'pt' ? 'pt-BR' : 'en',
+  })),
+};
+---
+
+<Layout
+  locale={locale}
+  copy={copy}
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  langEnHref="/blog/"
+  langPtHref="/pt/blog/"
+  current="blog"
+  extraJsonLd={blogJsonLd}
+>
+  <main id="content" class="wrap">
+    <div class="page blog-index">
+      <header class="blog-header">
+        <p class="resume-kicker">{site.name}</p>
+        <h1>{copy.blog.heading}</h1>
+        <p class="lede">{copy.blog.intro}</p>
+        <p class="blog-rss">
+          <a href={`${canonicalPath}rss.xml`}>RSS</a>
+        </p>
+      </header>
+
+      {
+        posts.length > 0 ? (
+          <ul class="post-list">
+            {posts.map((post) => (
+              <li>
+                <article class="post-card">
+                  {post.data.heroImage && (
+                    <a class="post-card-image" href={postPath(post)} tabindex="-1" aria-hidden="true">
+                      <img
+                        src={post.data.heroImage}
+                        alt=""
+                        width="1280"
+                        height="720"
+                        loading="lazy"
+                      />
+                    </a>
+                  )}
+                  <div class="post-card-copy">
+                    <p class="post-meta">
+                      <time datetime={post.data.pubDate.toISOString()}>
+                        {formatDate(post.data.pubDate, locale)}
+                      </time>
+                      {post.data.tags.length > 0 && (
+                        <span> · {post.data.tags.slice(0, 3).join(' · ')}</span>
+                      )}
+                    </p>
+                    <h2>
+                      <a href={postPath(post)}>{post.data.title}</a>
+                    </h2>
+                    <p>{post.data.description}</p>
+                    <p>
+                      <a href={postPath(post)}>{copy.blog.readLabel} →</a>
+                    </p>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <>
+            <p>{copy.blog.empty}</p>
+            {otherPosts.length > 0 && (
+              <ul class="post-list">
+                {otherPosts.map((post) => (
+                  <li>
+                    <article class="post-card">
+                      <div class="post-card-copy">
+                        <p class="post-meta">
+                          <time datetime={post.data.pubDate.toISOString()}>
+                            {formatDate(post.data.pubDate, 'pt')}
+                          </time>
+                          <span> · Português</span>
+                        </p>
+                        <h2>
+                          <a href={postPath(post)} lang="pt-BR">
+                            {post.data.title}
+                          </a>
+                        </h2>
+                        <p lang="pt-BR">{post.data.description}</p>
+                      </div>
+                    </article>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )
+      }
+    </div>
+  </main>
+</Layout>
